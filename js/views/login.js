@@ -52,7 +52,10 @@ export function renderLogin() {
   const signup = ui.authMode === "signup";
   const survey = ui.authMode === "survey";
   return `<div class="auth">
-    <button class="info-button" data-action="presentation" aria-label="Apresentação do projeto" title="Apresentação do projeto">i</button>
+    <div class="auth__corner">
+      <button class="survey-button ${survey ? "is-active" : ""}" data-action="auth-mode" data-value="${survey ? "login" : "survey"}">${survey ? "Fechar pesquisa" : "Pesquisa"}</button>
+      <button class="info-button" data-action="presentation" aria-label="Apresentação do projeto" title="Apresentação do projeto">i</button>
+    </div>
     <aside class="auth__art" aria-hidden="true">${bauhausArt()}</aside>
     <section class="auth__main">
       <div class="auth__intro">
@@ -61,12 +64,11 @@ export function renderLogin() {
         <p>Receitas testadas que transformam cascas, talos, sementes e a comida de ontem em pratos que dão gosto de servir.</p>
       </div>
       <div class="auth__card">
-        <div class="segmented segmented--3" role="group" aria-label="Tipo de acesso">
-          <button class="${!signup && !survey ? "is-active" : ""}" data-action="auth-mode" data-value="login" aria-pressed="${!signup && !survey}">Entrar</button>
+        ${survey ? `<div class="survey__head"><h2>Pesquisa</h2><button class="link" data-action="auth-mode" data-value="login">← Voltar para entrar</button></div>${renderSurvey()}` : `
+        <div class="segmented" role="group" aria-label="Tipo de acesso">
+          <button class="${signup ? "" : "is-active"}" data-action="auth-mode" data-value="login" aria-pressed="${!signup}">Entrar</button>
           <button class="${signup ? "is-active" : ""}" data-action="auth-mode" data-value="signup" aria-pressed="${signup}">Criar conta</button>
-          <button class="${survey ? "is-active" : ""}" data-action="auth-mode" data-value="survey" aria-pressed="${survey}">Pesquisa</button>
         </div>
-        ${survey ? renderSurvey() : `
         <form id="auth-form" class="form" novalidate>
           ${signup ? `
           <label class="field">Nome
