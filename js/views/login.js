@@ -50,6 +50,7 @@ function bauhausArt() {
 export function renderLogin() {
   const signup = ui.authMode === "signup";
   return `<div class="auth">
+    <button class="info-button" data-action="presentation" aria-label="Apresentação do projeto" title="Apresentação do projeto">i</button>
     <aside class="auth__art" aria-hidden="true">${bauhausArt()}</aside>
     <section class="auth__main">
       <div class="auth__intro">

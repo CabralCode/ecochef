@@ -1,5 +1,5 @@
 // subir a versão a cada deploy
-const VERSION = "ecochef-v16";
+const VERSION = "ecochef-v17";
 const APP_CACHE = `${VERSION}-app`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -17,6 +17,7 @@ const APP_FILES = [
   "./css/components.css",
   "./css/layout.css",
   "./css/pages.css",
+  "./css/presentation.css",
   "./css/tokens.css",
   "./js/config.js",
   "./js/core/ratings.js",
@@ -29,6 +30,8 @@ const APP_FILES = [
   "./js/data/levels.js",
   "./js/data/plans.js",
   "./js/data/recipes.js",
+  "./js/data/survey.js",
+  "./js/presentation/deck.js",
   "./js/main.js",
   "./js/ui/avatar.js",
   "./js/ui/carousel.js",

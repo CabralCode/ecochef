@@ -17,6 +17,7 @@ import { renderRecipe, findRecipe, resetVideo, stopVideo, toggleVideo, updateVid
 import { renderProfile, isUnlocked } from "./views/profile.js";
 import { renderRanking } from "./views/ranking.js";
 import { renderPlans } from "./views/plans.js";
+import { askPresentation } from "./presentation/deck.js";
 
 const VIEWS = {
   home: () => renderHome(false),
@@ -83,6 +84,7 @@ function openRecipe(id) {
 // cada botão chama uma ação pelo data-action
 const ACTIONS = {
   "auth-mode": v => { ui.authMode = v; render(); },
+  presentation: () => askPresentation(),
   guest: () => { state.user = { name: "Visitante" }; save(); render(); scrollTo(0, 0); showInstallHint(); },
   logout: () => { state.user = null; save(); ui.view = "home"; render(); scrollTo(0, 0); },
 
