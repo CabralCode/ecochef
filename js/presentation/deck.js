@@ -365,6 +365,7 @@ function goTo(i) {
 }
 
 function close() {
+  if (location.hash === "#apresentacao") history.replaceState(null, "", location.pathname + location.search);
   root?.remove();
   root = null;
   document.body.classList.remove("dk-open");
@@ -473,6 +474,13 @@ function open() {
   fit();
   // abre direto em tela cheia (o clique em "Abrir" permite)
   root.requestFullscreen?.().catch(() => {});
+}
+
+// link direto: .../#apresentacao abre sem senha
+export function openFromLink() {
+  if (location.hash !== "#apresentacao") return;
+  current = 0;
+  open();
 }
 
 // pede a senha antes de abrir

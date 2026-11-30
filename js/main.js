@@ -17,7 +17,7 @@ import { renderRecipe, findRecipe, resetVideo, stopVideo, toggleVideo, updateVid
 import { renderProfile, isUnlocked } from "./views/profile.js";
 import { renderRanking } from "./views/ranking.js";
 import { renderPlans } from "./views/plans.js";
-import { askPresentation } from "./presentation/deck.js";
+import { askPresentation, openFromLink } from "./presentation/deck.js";
 
 const VIEWS = {
   home: () => renderHome(false),
@@ -265,5 +265,7 @@ bindEvents();
 render();
 registerServiceWorker();
 if (state.user) showInstallHint();
+openFromLink();
+addEventListener("hashchange", openFromLink);
 
 window.EcoChef = { state, ui, RECIPES, render };
