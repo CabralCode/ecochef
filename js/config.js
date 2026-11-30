@@ -12,4 +12,4 @@ export const POINTS = { cook: 10, review: 5, photoReview: 7 };
 
 export const BANNER_INTERVAL = 6000;
 
-export const APP_VERSION = "2.2";
+export const APP_VERSION = "2.3";

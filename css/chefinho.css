@@ -1,0 +1,48 @@
+/* Chefinho, assistente de receitas */
+.chef-fab { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 80; display: flex; align-items: center; gap: 8px; padding: 8px 18px 8px 8px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: 700 15px var(--font); box-shadow: 0 10px 28px rgba(30, 29, 86, .35); cursor: pointer; }
+.chef-fab img { width: 40px; height: 40px; padding: 5px; border-radius: 50%; background: #fff; object-fit: contain; }
+.chef-fab:hover { background: var(--leaf-strong); }
+.chef-open .chef-fab { display: none; }
+.chef-open .dk-return { display: none; }
+
+.chef-panel { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 85; width: min(380px, calc(100vw - 24px)); height: min(600px, calc(100dvh - 36px)); display: flex; flex-direction: column; background: #FBF6EE; border-radius: 24px; box-shadow: 0 24px 70px rgba(30, 29, 86, .35); overflow: hidden; animation: chef-in .25s ease-out both; }
+.chef-panel[hidden] { display: none; }
+@keyframes chef-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.chef-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--navy); color: #fff; }
+.chef-head img { width: 42px; height: 42px; padding: 5px; border-radius: 50%; background: #fff; }
+.chef-head div { flex: 1; display: flex; flex-direction: column; }
+.chef-head small { opacity: .8; font-size: 12px; }
+.chef-head button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; font-size: 16px; cursor: pointer; }
+
+.chef-body { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+.chef-msg { display: flex; gap: 8px; max-width: 100%; }
+.chef-msg--me { align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: var(--leaf-strong); color: #fff; font-size: 14px; }
+.chef-msg__face { flex: none; width: 32px; height: 32px; padding: 4px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(30, 29, 86, .12); }
+.chef-msg__body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.chef-msg__body > p { padding: 10px 14px; border-radius: 4px 18px 18px 18px; background: #fff; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.chef-tip { background: #FFF1DC !important; }
+.chef-tip b { color: var(--orange); }
+.chef-card { display: flex; gap: 10px; align-items: center; padding: 8px; border: 2px solid transparent; border-radius: 16px; background: #fff; text-align: left; cursor: pointer; font: inherit; color: var(--ink); }
+.chef-card:hover { border-color: var(--leaf); }
+.chef-card img { flex: none; width: 64px; height: 48px; border-radius: 10px; object-fit: cover; }
+.chef-card b { display: block; font-size: 14px; line-height: 1.25; }
+.chef-card small { color: var(--muted); font-size: 12px; }
+.chef-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chef-chips button { padding: 7px 12px; border: 2px solid var(--navy); border-radius: 999px; background: #fff; color: var(--navy); font: 600 13px var(--font); cursor: pointer; }
+.chef-chips button:hover { background: var(--navy); color: #fff; }
+
+.chef-form { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
+.chef-form[hidden] { display: none; }
+.chef-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 2px solid var(--line); border-radius: 999px; font: inherit; font-size: 16px; }
+.chef-form button { width: 46px; border: 0; border-radius: 50%; background: var(--coral); color: #fff; font-size: 18px; cursor: pointer; }
+
+.chef-locked { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px; }
+.chef-locked img { padding: 8px; border-radius: 50%; background: #fff; }
+.chef-locked b { font-size: 18px; color: var(--navy); }
+.chef-locked p { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 560px) {
+  .chef-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; }
+  .chef-fab span { display: none; }
+  .chef-fab { padding: 6px; }
+}

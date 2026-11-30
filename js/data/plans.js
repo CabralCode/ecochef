@@ -22,7 +22,7 @@ export const PLANS = [
     limit: 8,
     period: "day",
     headline: "8 receitas por dia",
-    perks: ["Tudo do Silver", "Receitas exclusivas Gold"],
+    perks: ["Tudo do Silver", "Chefinho, o assistente que acha receitas", "Receitas exclusivas Gold"],
   },
   {
     name: "Diamond",

@@ -171,14 +171,14 @@ const SLIDES = [
   {
     who: "Vitor",
     theme: "cream",
-    notes: "O EcoChef reúne 57 receitas organizadas pelo tipo de sobra que a pessoa tem em casa. Cada receita tem o valor nutricional. Para a pessoa voltar sempre, criamos um jogo: cada receita feita vale pontos, com níveis, troféus, ranking e avatar. E o app funciona no celular sem loja: é só abrir o link e instalar.",
+    notes: "O EcoChef reúne 56 receitas organizadas pelo tipo de sobra que a pessoa tem em casa. Cada receita tem o valor nutricional. Para a pessoa voltar sempre, criamos um jogo: cada receita feita vale pontos, com níveis, troféus, ranking e avatar. E o app funciona no celular sem loja: é só abrir o link e instalar.",
     html: () => `${art(shape.circle(1180, 450, 330, C.leaf) + shape.quarter(1600, 900, 300, C.orange, "br") + shape.dots(1420, 80, 3, 3, 46, 9, C.navy))}
       <div class="dk-pad dk-split">
         <div>
           <span class="dk-eyebrow">A solução</span>
           <h2>Tudo que ia pro lixo<br>vira receita</h2>
           <div class="dk-features">
-            <div><b>57</b><span>receitas com cascas, talos, sementes e a comida de ontem</span></div>
+            <div><b>56</b><span>receitas com cascas, talos, sementes e a comida de ontem</span></div>
             <div><b>+10</b><span>pontos a cada receita feita. Suba de nível e dispute o ranking</span></div>
             <div><b>kcal</b><span>veja o quanto cada prato nutre e o lixo que você evitou</span></div>
             <div><b>1 toque</b><span>para instalar no celular, sem loja de apps</span></div>
@@ -190,7 +190,7 @@ const SLIDES = [
   {
     who: "Vitor",
     theme: "navy",
-    notes: "Agora vamos ver o app funcionando. Clique em Abrir o app, entre como visitante ou com uma conta, abra a categoria Cascas e o bolo de casca de banana, mostre o valor nutricional, registre o preparo e mostre os pontos, o ranking e a tela de planos com o código de afiliado CHEFZE. Para voltar, toque em “Voltar para a apresentação”, embaixo da tela: ela volta neste slide.",
+    notes: "Agora vamos ver o app funcionando. Clique em Abrir o app, entre como visitante ou com uma conta, abra a categoria Cascas e o bolo de casca de banana, mostre o valor nutricional, registre o preparo e mostre os pontos, o ranking e a tela de planos com o código de afiliado CHEFZE. Por fim, abra o Chefinho e digite “tenho casca de banana”. Para voltar, toque em “Voltar para a apresentação”, embaixo da tela: ela volta neste slide.",
     html: () => `${art(shape.half(0, 900, 360, C.leaf, "up") + shape.circle(1500, 120, 160, C.coral) + shape.leaf(1200, 820, 180, 90, C.orange) + shape.dots(110, 820, 3, 1, 50, 10, C.white))}
       <div class="dk-pad dk-demo">
         <span class="dk-eyebrow">Demonstração ao vivo</span>
@@ -200,6 +200,7 @@ const SLIDES = [
           <li><span>Ver o <b>bolo de casca de banana</b> e o valor nutricional</span></li>
           <li><span>Registrar o preparo e ganhar <b>pontos</b></span></li>
           <li><span>Ver o <b>ranking</b>, o avatar e os <b>planos</b></span></li>
+          <li><span>Pedir uma receita ao <b>Chefinho</b></span></li>
         </ol>
         <button class="dk-cta" data-deck="open-app">Abrir o app agora →</button>
       </div>

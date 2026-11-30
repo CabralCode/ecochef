@@ -18,6 +18,7 @@ import { renderProfile, isUnlocked } from "./views/profile.js";
 import { renderRanking } from "./views/ranking.js";
 import { renderPlans } from "./views/plans.js";
 import { submitSurvey } from "./views/survey.js";
+import { updateChefinho } from "./ui/chefinho.js";
 import { askPresentation, openFromLink, showReturnButton } from "./presentation/deck.js";
 
 const VIEWS = {
@@ -33,6 +34,7 @@ export function render() {
   const app = $("#app");
   if (!state.user || location.hash === "#pesquisa") {
     app.innerHTML = renderLogin();
+    updateChefinho();
     return;
   }
   const keepScroll = $("#collections-track")?.scrollLeft || 0;
@@ -41,6 +43,7 @@ export function render() {
   if (ui.view === "recipe") updateVideo();
   const track = $("#collections-track");
   if (track) track.scrollLeft = keepScroll;
+  updateChefinho();
 }
 
 function go(view, { top = true } = {}) {
