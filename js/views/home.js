@@ -5,6 +5,7 @@ import { $, escapeHtml, plural } from "../core/utils.js";
 import { renderCarousel } from "../ui/carousel.js";
 import { recipeCard } from "../ui/recipeCard.js";
 import { icon } from "../ui/icons.js";
+import { APP_VERSION } from "../config.js";
 
 function greeting() {
   const h = new Date().getHours();
@@ -19,6 +20,7 @@ function intro(favorites) {
   return `<div class="page-intro">
     <div>
       <h1 class="page-title">${favorites ? "Suas favoritas" : `${greeting()}, ${firstName}`}</h1>
+      ${favorites ? "" : `<span class="app-version">EcoChef v${APP_VERSION}</span>`}
       <p class="page-lead">${favorites ? "Seu caderno de receitas. Tudo o que você salvar fica aqui." : "O que está esperando na sua cozinha pode virar o prato de hoje."}</p>
     </div>
     <div class="usage">

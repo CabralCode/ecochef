@@ -64,7 +64,7 @@ export function toggleVideo() {
 }
 
 const videoBlock = () => `<div class="video">
-    ${media({ src: "", label: "Vídeo da receita", placeholderIcon: "play" })}
+    ${media({ src: "", label: "Vídeo aguardando upload", placeholderIcon: "play" })}
     <div class="video__caption" id="video-caption"></div>
   </div>
   <div class="progress"><i id="video-progress" style="width:0"></i></div>
@@ -73,7 +73,7 @@ const videoBlock = () => `<div class="video">
     <button class="btn btn--ghost" data-action="video-restart">Reiniciar</button>
     <span class="meta" id="video-time"></span>
   </div>
-  <p class="note">Prévia do passo a passo. Em breve, o vídeo completo com chefs e criadores convidados.</p>`;
+  <p class="note">O vídeo desta receita está aguardando upload. Enquanto isso, acompanhe a prévia do passo a passo.</p>`;
 
 function reviewsBlock(recipe) {
   const list = reviewsFor(recipe.id);
