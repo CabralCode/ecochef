@@ -39,11 +39,17 @@ export const ui = {
 function load() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return migratePlans({ ...initialState(), plansVersion: 1, ...JSON.parse(saved) });
+    if (saved) return dropGuest(migratePlans({ ...initialState(), plansVersion: 1, ...JSON.parse(saved) }));
     const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || "null");
     if (legacy) return migrateLegacy(legacy);
   } catch {}
   return initialState();
+}
+
+// visitante não fica logado: ao reabrir o app, volta para a tela de entrada
+function dropGuest(saved) {
+  if (saved.user && (saved.user.guest || (!saved.user.handle && saved.user.name === "Visitante"))) saved.user = null;
+  return saved;
 }
 
 // o Bronze entrou antes do Silver: os planos antigos andam uma posição

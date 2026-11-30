@@ -138,7 +138,7 @@ const SLIDES = [
   {
     who: "Vitor",
     theme: "navy",
-    notes: "Boa tarde! Nós somos o Vitor, a Lara e a Fabiula, e vamos apresentar o EcoChef, um app de receitas que aproveitam cascas, talos, sementes e sobras. Eu cuidei do desenvolvimento do app, a Lara da pesquisa e do mercado, e a Fabiula da análise e dos números do negócio.",
+    notes: "Boa tarde! Nós somos o Vitor, a Lara e a Fabiula, e vamos apresentar o EcoChef, um app de receitas que aproveitam cascas, talos, sementes e sobras. Vocês já jogaram fora uma casca de banana hoje? Então vamos mostrar o que ela poderia ter virado.",
     html: () => `${art(shape.quarter(0, 0, 300, C.leaf) + shape.dots(70, 70, 2, 2, 60, 12, C.white) + shape.half(1600, 450, 380, C.coral, "left") +
       shape.circle(1180, 120, 46, C.orange) + shape.quarter(0, 900, 260, C.coral, "bl") + shape.leaf(300, 840, 140, 70, C.orange) + shape.leaf(460, 840, 140, 70, C.leaf) +
       shape.star(1500, 820, 46, C.white) + shape.star(760, 90, 26, C.orange))}
@@ -146,8 +146,8 @@ const SLIDES = [
       <div class="dk-cover">
         <div class="dk-logo-card"><img src="${LOGO}" alt="EcoChef"></div>
         <h1>Sabor que não<br>vai pro lixo.</h1>
-        <p class="dk-lead">Um app de receitas que aproveitam o alimento inteiro.</p>
-        <div class="dk-team"><span><b>Vitor Cabral</b>App e desenvolvimento</span><span><b>Lara</b>Pesquisa e mercado</span><span><b>Fabiula</b>Análise e negócio</span></div>
+        <p class="dk-lead">Cascas, talos e sobras viram receitas<br>que dão gosto de servir.</p>
+        <div class="dk-team"><span><b>Vitor Cabral</b></span><span><b>Lara</b></span><span><b>Fabiula</b></span></div>
       </div>`,
   },
   {
@@ -157,12 +157,12 @@ const SLIDES = [
     html: () => `${art(shape.half(1600, 0, 420, C.wine, "down") + shape.circle(1420, 760, 120, C.orange) + shape.dots(1000, 60, 4, 1, 44, 9, C.white) + shape.star(1260, 520, 40, C.navy))}
       <div class="dk-pad">
         <span class="dk-eyebrow">O problema</span>
-        <h2>Muita comida boa vai<br>para o lixo dentro de casa</h2>
+        <h2>Você joga comida fora<br>sem nem perceber</h2>
         <div class="dk-big">94<small> kg</small></div>
-        <p class="dk-caption">de comida jogada fora por pessoa, por ano, nas casas do Brasil.</p>
+        <p class="dk-caption">é o que cada brasileiro joga no lixo de casa por ano.</p>
         <div class="dk-mini-stats">
-          <div><b>R$ 1 mil</b><span>que uma família de 3 pessoas pode perder por ano</span></div>
-          <div><b>55%</b><span>dos entrevistados jogam comida fora toda semana</span></div>
+          <div><b>R$ 1 mil</b><span>saem do bolso de uma família de 3 pessoas por ano</span></div>
+          <div><b>55%</b><span>dos nossos usuários jogam comida fora toda semana</span></div>
         </div>
         <p class="dk-source">Fontes: ONU/PNUMA, Índice de Desperdício de Alimentos 2024; Embrapa; pesquisa EcoChef, nov/2026</p>
       </div>
@@ -176,12 +176,12 @@ const SLIDES = [
       <div class="dk-pad dk-split">
         <div>
           <span class="dk-eyebrow">A solução</span>
-          <h2>Um app de receitas<br>que aproveitam tudo</h2>
+          <h2>Tudo que ia pro lixo<br>vira receita</h2>
           <div class="dk-features">
-            <div><b>57</b><span>receitas de cascas, talos, sementes, pão e arroz amanhecidos e comida de ontem</span></div>
-            <div><b>+10</b><span>pontos a cada preparo: níveis, troféus, ranking e avatar</span></div>
-            <div><b>kcal</b><span>valor nutricional e desperdício evitado em cada receita</span></div>
-            <div><b>PWA</b><span>instala no celular pelo navegador, sem loja de apps</span></div>
+            <div><b>57</b><span>receitas com cascas, talos, sementes e a comida de ontem</span></div>
+            <div><b>+10</b><span>pontos a cada receita feita. Suba de nível e dispute o ranking</span></div>
+            <div><b>kcal</b><span>veja o quanto cada prato nutre e o lixo que você evitou</span></div>
+            <div><b>1 toque</b><span>para instalar no celular, sem loja de apps</span></div>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@ const SLIDES = [
     html: () => `${art(shape.half(0, 900, 360, C.leaf, "up") + shape.circle(1500, 120, 160, C.coral) + shape.leaf(1200, 820, 180, 90, C.orange) + shape.dots(110, 820, 3, 1, 50, 10, C.white))}
       <div class="dk-pad dk-demo">
         <span class="dk-eyebrow">Demonstração ao vivo</span>
-        <h2>Vamos cozinhar<br>com o EcoChef</h2>
+        <h2>Bora cozinhar<br>com o EcoChef?</h2>
         <ol class="dk-steps">
           <li><span>Abrir a categoria <b>Cascas</b></span></li>
           <li><span>Ver o <b>bolo de casca de banana</b> e o valor nutricional</span></li>
@@ -212,10 +212,10 @@ const SLIDES = [
     html: () => `${art(shape.quarter(1600, 0, 280, C.orange, "tr") + shape.half(0, 900, 240, C.navy, "up") + shape.star(1480, 800, 50, C.cream) + shape.dots(40, 60, 2, 3, 46, 9, C.cream))}
       <div class="dk-pad">
         <span class="dk-eyebrow">Quem somos</span>
-        <h2>Missão, visão e valores</h2>
+        <h2>No que a gente acredita</h2>
         <div class="dk-cards3">
-          <div class="dk-card"><span class="dk-card__tag">Missão</span><p>Ensinar as pessoas a aproveitar o alimento inteiro, para comer bem, gastar menos e jogar menos comida fora.</p></div>
-          <div class="dk-card"><span class="dk-card__tag">Visão</span><p>Ser o app de referência no Brasil em receitas contra o desperdício.</p></div>
+          <div class="dk-card"><span class="dk-card__tag">Missão</span><p>Ensinar todo mundo a aproveitar o alimento inteiro: comer bem, gastar menos e jogar menos fora.</p></div>
+          <div class="dk-card"><span class="dk-card__tag">Visão</span><p>Ser o app nº 1 do Brasil contra o desperdício de comida.</p></div>
           <div class="dk-card"><span class="dk-card__tag">Valores</span><ul><li>Nada se perde</li><li>Simples de fazer</li><li>Bom para o bolso e a saúde</li><li>Respeito ao planeta</li><li>Cozinhar junto</li></ul></div>
         </div>
       </div>`,
@@ -227,8 +227,8 @@ const SLIDES = [
     html: () => `${art(shape.quarter(0, 0, 180, C.coral) + shape.dots(1480, 40, 3, 2, 40, 8, C.navy))}
       <div class="dk-pad dk-survey">
         <div class="dk-survey__side">
-          <span class="dk-eyebrow">Pesquisa com 38 usuários</span>
-          <h2 class="dk-h2--sm">Filtre quem usou<br>o app</h2>
+          <span class="dk-eyebrow">38 pessoas testaram</span>
+          <h2 class="dk-h2--sm">Escolha um público<br>e veja o que acharam</h2>
           ${surveyFilters()}
           <p class="dk-source">Pesquisa EcoChef com usuários, nov/2026. Notas de 1 a 5.</p>
         </div>
@@ -245,7 +245,7 @@ const SLIDES = [
       return `${art(shape.half(800, 900, 220, C.coral, "up") + shape.circle(1540, 80, 90, C.orange) + shape.star(90, 820, 40, C.leaf))}
       <div class="dk-pad">
         <span class="dk-eyebrow">O que aprendemos</span>
-        <h2>O que gostaram e o que pediram</h2>
+        <h2>Eles amaram. E pediram mais.</h2>
         <div class="dk-two">
           <div><h3 class="dk-h3 dk-h3--green">Mais gostaram</h3>${list(count("liked", LIKED), "is-green")}</div>
           <div><h3 class="dk-h3 dk-h3--coral">Pediram para melhorar</h3>${list(count("improve", IMPROVE), "is-coral")}</div>
@@ -260,7 +260,7 @@ const SLIDES = [
     html: () => `${art(shape.quarter(1600, 900, 240, C.leaf, "br") + shape.dots(60, 790, 4, 2, 44, 9, C.coral))}
       <div class="dk-pad">
         <span class="dk-eyebrow">Planos</span>
-        <h2>Grátis para conhecer, pago para cozinhar</h2>
+        <h2>Comece grátis. Cozinhe sem limites.</h2>
         <div class="dk-plans">${PLANS.map((plan, i) => `<div class="dk-plan dk-plan--${i}">
             <span class="dk-plan__name">${plan.name}</span>
             <b class="dk-plan__price">${plan.price ? money(plan.price) : "Grátis"}</b>
@@ -278,11 +278,11 @@ const SLIDES = [
       <div class="dk-pad dk-sim-wrap">
         <div>
           <span class="dk-eyebrow">Como o negócio se paga</span>
-          <h2>Com ${BREAK_EVEN} assinantes<br>o app empata</h2>
+          <h2>Com ${BREAK_EVEN} assinantes,<br>o app se paga</h2>
           <div class="dk-assume">
-            <p><span>Média por assinante</span><b>${money(TICKET)}</b></p>
-            <p><span>Sobra depois de 11% de taxas e impostos</span><b>${money(MARGIN)}</b></p>
-            <p><span>Custos fixos (servidor e divulgação)</span><b>${money(FIXED)}/mês</b></p>
+            <p><span>Cada assinante paga, em média</span><b>${money(TICKET)}</b></p>
+            <p><span>Sobra para nós, depois de taxas e impostos</span><b>${money(MARGIN)}</b></p>
+            <p><span>Custo para manter o app no ar e divulgar</span><b>${money(FIXED)}/mês</b></p>
           </div>
           <p class="dk-source">Estimativa da equipe: 50% Silver, 35% Gold e 15% Diamond.</p>
         </div>
@@ -296,7 +296,7 @@ const SLIDES = [
     html: () => `${art(shape.quarter(0, 0, 260, C.wine) + shape.circle(1500, 820, 150, C.orange) + shape.dots(1440, 60, 3, 2, 44, 9, C.white))}
       <div class="dk-pad">
         <span class="dk-eyebrow">Divulgação</span>
-        <h2>Onde vamos encontrar<br>nossos usuários</h2>
+        <h2>Vamos aparecer onde<br>as pessoas já estão</h2>
         <div class="dk-posts">
           <div class="dk-post"><img src="${photo("carne-louca-de-casca-de-banana")}" alt=""><b>Instagram e TikTok</b><span>Vídeos curtos: “isso aqui era casca de banana”</span></div>
           <div class="dk-post"><img src="${photo("sorvete-de-banana-congelada")}" alt=""><b>Influenciadores</b><span>Culinária e vida saudável, com código de afiliado</span></div>
@@ -311,7 +311,7 @@ const SLIDES = [
     html: () => `${art(shape.half(1600, 0, 260, C.coral, "down") + shape.quarter(0, 900, 200, C.leaf, "bl") + shape.star(1480, 800, 40, C.orange))}
       <div class="dk-pad">
         <span class="dk-eyebrow">Próximos passos</span>
-        <h2>Do protótipo ao lançamento</h2>
+        <h2>O que vem por aí em 2027</h2>
         <div class="dk-timeline">
           ${[["Jan", "Conversas com o público e teste do protótipo", C.coral], ["Fev–Mar", "Versão 2: banco de dados, login com Google e pagamento", C.orange],
              ["Abr", "Piloto de 3 meses com usuários reais", C.leaf], ["Mai", "Correções, mais receitas, filtro por ingrediente e vídeos", C.green],
@@ -353,7 +353,7 @@ function render() {
 
 function fit() {
   if (!root) return;
-  const bar = 64;
+  const bar = root.classList.contains("dk--immersive") || document.fullscreenElement ? 0 : 64;
   const scale = Math.min(innerWidth / W, (innerHeight - bar) / H);
   root.querySelector(".dk-stage").style.transform = `translate(-50%, -50%) scale(${scale})`;
   root.querySelector(".dk-stage").style.top = `${(innerHeight - bar) / 2}px`;
@@ -370,6 +370,7 @@ function close() {
   document.body.classList.remove("dk-open");
   removeEventListener("keydown", onKey);
   removeEventListener("resize", fit);
+  document.removeEventListener("fullscreenchange", onFullscreenChange);
   if (document.fullscreenElement) document.exitFullscreen?.();
 }
 
@@ -382,9 +383,23 @@ function onKey(e) {
   else if (e.key.toLowerCase() === "f") toggleFullscreen();
 }
 
+// no iPhone o navegador não deixa entrar em tela cheia: aí escondemos a barra
 function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen?.();
-  else root.requestFullscreen?.();
+  if (document.fullscreenElement) return document.exitFullscreen?.();
+  if (root.requestFullscreen) return root.requestFullscreen().catch(() => toggleImmersive());
+  toggleImmersive();
+}
+
+function toggleImmersive() {
+  root.classList.toggle("dk--immersive");
+  fit();
+}
+
+function onFullscreenChange() {
+  if (!root) return;
+  root.classList.toggle("dk--full", !!document.fullscreenElement);
+  root.querySelector('[data-deck="full"]').textContent = document.fullscreenElement ? "Sair da tela cheia" : "Tela cheia";
+  fit();
 }
 
 function onClick(e) {
@@ -396,6 +411,7 @@ function onClick(e) {
   if (act === "close") close();
   if (act === "notes") { notesOn = !notesOn; render(); }
   if (act === "full") toggleFullscreen();
+  if (act === "exit-immersive") toggleImmersive();
   if (act === "filter") {
     filters[el.dataset.key] = el.dataset.value;
     root.querySelectorAll(`[data-key="${el.dataset.key}"]`).forEach(b => b.classList.toggle("is-on", b === el));
@@ -441,7 +457,9 @@ function open() {
       <button data-deck="notes" aria-label="Mostrar notas (N)">Notas</button>
       <button data-deck="full" aria-label="Tela cheia (F)">Tela cheia</button>
       <button data-deck="close" aria-label="Fechar apresentação">✕</button>
-    </div>`;
+    </div>
+    <button class="dk-float-btn dk-float-btn--imm" data-deck="exit-immersive" aria-label="Mostrar controles">☰</button>
+    <button class="dk-float-btn dk-float-btn--full" data-deck="full" aria-label="Sair da tela cheia">⤡</button>`;
   document.body.append(root);
   document.body.classList.add("dk-open");
   root.addEventListener("click", onClick);
@@ -450,8 +468,11 @@ function open() {
   root.addEventListener("touchend", onTouchEnd);
   addEventListener("keydown", onKey);
   addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", onFullscreenChange);
   render();
   fit();
+  // abre direto em tela cheia (o clique em "Abrir" permite)
+  root.requestFullscreen?.().catch(() => {});
 }
 
 // pede a senha antes de abrir

@@ -191,8 +191,11 @@ body.dk-open { overflow: hidden; }
 .dk-bar button:hover { background: #E4E3F2; }
 .dk-notes { position: absolute; left: 16px; right: 16px; bottom: 76px; max-height: 30vh; overflow: auto; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .96); color: var(--navy); font-size: 17px; line-height: 1.5; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
 .dk-notes b { color: var(--coral); margin-right: 6px; }
-.dk:fullscreen .dk-bar { opacity: .15; transition: opacity .2s; }
-.dk:fullscreen .dk-bar:hover { opacity: 1; }
+.dk--full .dk-bar, .dk--immersive .dk-bar { display: none; }
+.dk--full .dk-notes, .dk--immersive .dk-notes { bottom: 16px; }
+.dk-float-btn { display: none; position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .85); color: var(--navy); font-size: 20px; cursor: pointer; }
+.dk--immersive .dk-float-btn--imm, .dk--full .dk-float-btn--full { display: block; opacity: .4; }
+.dk-float-btn:hover { opacity: 1 !important; }
 
 /* senha */
 .dk-lock { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 20px; background: rgba(15, 14, 51, .7); }

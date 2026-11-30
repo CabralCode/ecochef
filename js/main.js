@@ -85,7 +85,7 @@ function openRecipe(id) {
 const ACTIONS = {
   "auth-mode": v => { ui.authMode = v; render(); },
   presentation: () => askPresentation(),
-  guest: () => { state.user = { name: "Visitante" }; save(); render(); scrollTo(0, 0); showInstallHint(); },
+  guest: () => { state.user = { name: "Visitante", guest: true }; save(); render(); scrollTo(0, 0); showInstallHint(); },
   logout: () => { state.user = null; save(); ui.view = "home"; render(); scrollTo(0, 0); },
 
   home: () => { ui.collection = "todas"; ui.query = ""; go("home"); },
