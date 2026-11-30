@@ -17,6 +17,7 @@ import { renderRecipe, findRecipe, resetVideo, stopVideo, toggleVideo, updateVid
 import { renderProfile, isUnlocked } from "./views/profile.js";
 import { renderRanking } from "./views/ranking.js";
 import { renderPlans } from "./views/plans.js";
+import { submitSurvey } from "./views/survey.js";
 import { askPresentation, openFromLink } from "./presentation/deck.js";
 
 const VIEWS = {
@@ -30,7 +31,7 @@ const VIEWS = {
 
 export function render() {
   const app = $("#app");
-  if (!state.user) {
+  if (!state.user || location.hash === "#pesquisa") {
     app.innerHTML = renderLogin();
     return;
   }
@@ -83,7 +84,13 @@ function openRecipe(id) {
 
 // cada botão chama uma ação pelo data-action
 const ACTIONS = {
-  "auth-mode": v => { ui.authMode = v; render(); },
+  "auth-mode": v => {
+    ui.authMode = v;
+    if (v === "survey") history.replaceState(null, "", "#pesquisa");
+    else if (location.hash === "#pesquisa") history.replaceState(null, "", location.pathname + location.search);
+    render();
+  },
+  "survey-again": () => { state.surveySent = false; save(); render(); },
   presentation: () => askPresentation(),
   guest: () => { state.user = { name: "Visitante", guest: true }; save(); render(); scrollTo(0, 0); showInstallHint(); },
   logout: () => { state.user = null; save(); ui.view = "home"; render(); scrollTo(0, 0); },
@@ -229,6 +236,7 @@ function bindEvents() {
     e.preventDefault();
     if (e.target.id === "search-form") scrollToElement($("#results-head"));
     if (e.target.id === "affiliate-form") applyAffiliate();
+    if (e.target.id === "survey-form" && submitSurvey(e.target)) { render(); scrollTo(0, 0); }
     if (e.target.id === "auth-form" && submitAuth(e.target)) { ui.view = "home"; render(); scrollTo(0, 0); showInstallHint(); }
   });
 
@@ -265,7 +273,11 @@ bindEvents();
 render();
 registerServiceWorker();
 if (state.user) showInstallHint();
+if (location.hash === "#pesquisa") { ui.authMode = "survey"; render(); }
 openFromLink();
-addEventListener("hashchange", openFromLink);
+addEventListener("hashchange", () => {
+  if (location.hash === "#pesquisa") { ui.authMode = "survey"; render(); }
+  openFromLink();
+});
 
 window.EcoChef = { state, ui, RECIPES, render };

@@ -1,6 +1,7 @@
 import { RESERVED_HANDLES } from "../data/community.js";
 import { state, ui, save, startFreshProgress } from "../core/store.js";
 import { $ } from "../core/utils.js";
+import { renderSurvey } from "./survey.js";
 
 const HANDLE_RULE = /^[a-z0-9_]{3,15}$/;
 const HANDLE_HINT = "De 3 a 15 caracteres: letras, números ou _. Ninguém mais poderá usar.";
@@ -49,6 +50,7 @@ function bauhausArt() {
 
 export function renderLogin() {
   const signup = ui.authMode === "signup";
+  const survey = ui.authMode === "survey";
   return `<div class="auth">
     <button class="info-button" data-action="presentation" aria-label="Apresentação do projeto" title="Apresentação do projeto">i</button>
     <aside class="auth__art" aria-hidden="true">${bauhausArt()}</aside>
@@ -59,10 +61,12 @@ export function renderLogin() {
         <p>Receitas testadas que transformam cascas, talos, sementes e a comida de ontem em pratos que dão gosto de servir.</p>
       </div>
       <div class="auth__card">
-        <div class="segmented" role="group" aria-label="Tipo de acesso">
-          <button class="${signup ? "" : "is-active"}" data-action="auth-mode" data-value="login" aria-pressed="${!signup}">Entrar</button>
+        <div class="segmented segmented--3" role="group" aria-label="Tipo de acesso">
+          <button class="${!signup && !survey ? "is-active" : ""}" data-action="auth-mode" data-value="login" aria-pressed="${!signup && !survey}">Entrar</button>
           <button class="${signup ? "is-active" : ""}" data-action="auth-mode" data-value="signup" aria-pressed="${signup}">Criar conta</button>
+          <button class="${survey ? "is-active" : ""}" data-action="auth-mode" data-value="survey" aria-pressed="${survey}">Pesquisa</button>
         </div>
+        ${survey ? renderSurvey() : `
         <form id="auth-form" class="form" novalidate>
           ${signup ? `
           <label class="field">Nome
@@ -81,6 +85,7 @@ export function renderLogin() {
           <button class="btn" type="submit">${signup ? "Criar conta grátis" : "Entrar"}</button>
           <p class="form__error" id="auth-error" role="alert"></p>
         </form>
+        `}
         <button class="link" data-action="guest">Explorar sem cadastro</button>
         <p class="note">Versão de demonstração: as contas ficam salvas apenas neste navegador.</p>
       </div>
