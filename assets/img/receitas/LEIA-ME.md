@@ -61,4 +61,3 @@ O nome do arquivo é o slug da receita:
 | 55 | Bolinho de purê de batata | `bolinho-de-pure-de-batata.webp` |
 | 56 | Caldo de frango com carcaça | `caldo-de-frango-com-carcaca.webp` |
 | 57 | Croquete de carne de panela | `croquete-de-carne-de-panela.webp` |
-| 58 | Pudim de panetone amanhecido | `pudim-de-panetone-amanhecido.webp` |

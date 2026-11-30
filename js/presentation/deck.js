@@ -85,7 +85,7 @@ function surveyResults() {
   return `<div class="dk-survey__kpis">
       <div class="dk-kpi dk-kpi--navy"><b>${n}</b><span>${n === 1 ? "pessoa" : "pessoas"}</span></div>
       <div class="dk-kpi dk-kpi--green"><b>${nps > 0 ? "+" : ""}${nps}</b><span>NPS (indicação)</span></div>
-      <div class="dk-kpi dk-kpi--orange"><b>${list.reduce((s, a) => s + a.cooked, 0)}</b><span>receitas feitas</span></div>
+      <div class="dk-kpi dk-kpi--orange"><b>${pct(subs[0] + subs[1], n)}%</b><span>assinariam</span></div>
     </div>
     <div class="dk-meters">
       ${meter("Facilidade de uso", avg("ease"))}

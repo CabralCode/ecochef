@@ -5,6 +5,7 @@ import { POINTS } from "../config.js";
 import { state } from "../core/store.js";
 import { $, prefersReducedMotion } from "../core/utils.js";
 import { bannerMedia } from "./media.js";
+import { RECIPES } from "../data/recipes.js";
 
 let current = 0;
 let lastManualChange = 0;
@@ -30,8 +31,9 @@ function slide(banner, i) {
     ? `<button class="btn btn--orange" data-action="go" data-value="ranking">${banner.cta}</button>`
     : `<button class="btn btn--orange" data-action="open-recipe" data-value="${banner.recipe}">${banner.cta}</button>`;
   const body = banner.type === "points" ? pointsContent() : `<p>${banner.text}</p>`;
+  const recipe = RECIPES.find(r => r.id === banner.recipe);
   const visual = banner.type === "recipe"
-    ? `<div class="banner__visual">${bannerMedia(banner)}</div>`
+    ? `<div class="banner__visual">${bannerMedia(banner)}${recipe ? `<div class="banner__facts"><span>${recipe.minutes} min</span><span>${recipe.nutrition.kcal} kcal</span><span>${recipe.difficulty}</span></div>` : ""}</div>`
     : banner.type === "christmas" ? CHRISTMAS_ART : POINTS_ART;
   return `<div class="banner banner--${banner.theme} banner--${banner.type === "recipe" ? "photo" : "art"} ${active ? "is-active" : ""}"
       data-index="${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${BANNERS.length}: ${banner.title}" ${active ? "" : "inert"}>

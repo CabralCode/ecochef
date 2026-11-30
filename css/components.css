@@ -93,14 +93,14 @@
 .results-head .link { min-height: 0; }
 
 /* banners */
-.carousel { position: relative; min-height: 320px; margin-bottom: 26px; overflow: hidden; border-radius: var(--radius-lg); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.carousel { position: relative; display: grid; min-height: 320px; margin-bottom: 26px; overflow: hidden; border-radius: var(--radius-lg); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .carousel:active { cursor: grabbing; }
 
 .banner {
   --banner-bg: var(--navy); --banner-ink: #fff; --banner-pill: var(--coral); --banner-pill-ink: #fff;
   --banner-cta: var(--coral); --banner-cta-ink: #fff; --deco-1: var(--coral); --deco-2: var(--orange);
-  position: absolute; inset: 0; overflow: hidden;
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
+  position: relative; grid-area: 1 / 1; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center;
   background: var(--banner-bg); color: var(--banner-ink);
   opacity: 0; visibility: hidden; transition: opacity .6s;
 }
@@ -125,7 +125,13 @@
 .banner__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .banner__chips span { padding: 5px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .18); font-size: var(--text-sm); font-weight: 600; }
 
-.banner__visual { position: relative; z-index: 1; align-self: stretch; margin: 22px 64px 22px 0; border-radius: 20px; overflow: hidden; }
+/* foto ocupa a metade direita, com a borda curva entrando no fundo do banner */
+.banner__visual { position: relative; z-index: 1; align-self: stretch; min-height: 320px; clip-path: ellipse(100% 120% at 100% 50%); }
+.banner__visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .18), transparent 30%); pointer-events: none; }
+.banner__facts { position: absolute; z-index: 2; left: 18%; bottom: 46px; display: flex; flex-wrap: wrap; gap: 6px; }
+.banner__facts span { padding: 6px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .94); color: var(--navy); font-size: var(--text-sm); font-weight: 700; box-shadow: 0 4px 14px rgba(30, 29, 86, .18); }
+.banner--photo::before { right: auto; left: 40%; top: -170px; width: 260px; height: 260px; }
+.banner--photo .banner__text { padding-right: 40px; }
 .banner__visual .media { background: rgba(255, 255, 255, .18); }
 .banner__visual .media__placeholder { color: var(--banner-ink); background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, .10) 14px 28px); }
 .banner__art { position: absolute; z-index: 1; right: 0; top: 0; width: 52%; height: 100%; }
@@ -168,12 +174,21 @@
   .collection__bubble { width: 80px; height: 80px; }
   .collection__bubble svg { width: 46px; height: 46px; }
 
-  .carousel { min-height: 360px; }
+  .carousel { min-height: 0; }
   .carousel__arrow { display: none; }
-  .banner, .banner--art { grid-template-columns: minmax(0, 1fr); }
-  .banner__text { padding: 24px 20px 56px; }
-  .banner__title { font-size: 28px; }
-  .banner__art, .banner__visual { display: none; }
+  /* celular: foto em cima, texto embaixo, nada cobre a foto */
+  .banner, .banner--art { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+  .banner__visual { order: -1; min-height: 0; aspect-ratio: 2 / 1; clip-path: ellipse(130% 100% at 50% 0); }
+  .banner__visual::after { background: linear-gradient(0deg, rgba(0, 0, 0, .25), transparent 40%); }
+  .banner__facts { left: 16px; bottom: 18px; }
+  .banner__facts span { padding: 4px 10px; font-size: 12px; }
+  .banner__art { position: relative; order: -1; width: 100%; height: 120px; padding: 10px 0 0; }
+  .banner__chips span { padding: 4px 10px; font-size: 12px; }
+  .banner__text { padding: 14px 20px 52px; gap: 10px; }
+  .banner__title { font-size: 26px; }
+  .banner__text p { font-size: 15px; }
+  .banner::before { width: 180px; height: 180px; right: -70px; top: auto; bottom: 40px; left: auto; opacity: .55; }
+  .banner::after { right: -60px; bottom: -80px; width: 260px; }
 
   .toast { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
 }

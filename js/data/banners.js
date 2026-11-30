@@ -1,15 +1,5 @@
 export const BANNERS = [
   {
-    id: "natal",
-    type: "christmas",
-    theme: "wine",
-    eyebrow: "Natal sem desperdício",
-    title: "Rabanada de pão amanhecido",
-    text: "Sobrou pão da ceia? Ele vira a rabanada mais clássica do Natal, com canela e açúcar.",
-    cta: "Ver receita",
-    recipe: 4,
-  },
-  {
     id: "carne-louca-de-casca-de-banana",
     type: "recipe",
     theme: "leaf",

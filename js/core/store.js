@@ -1,6 +1,7 @@
 import { STORAGE_KEY, LEGACY_STORAGE_KEY } from "../config.js";
 import { DEFAULT_AVATAR } from "../data/avatar.js";
 import { PLANS } from "../data/plans.js";
+import { RECIPES } from "../data/recipes.js";
 import { todayKey, weekKey } from "./utils.js";
 
 const initialState = () => ({
@@ -39,7 +40,7 @@ export const ui = {
 function load() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return dropGuest(migratePlans({ ...initialState(), plansVersion: 1, ...JSON.parse(saved) }));
+    if (saved) return cleanRecipes(dropGuest(migratePlans({ ...initialState(), plansVersion: 1, ...JSON.parse(saved) })));
     const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || "null");
     if (legacy) return migrateLegacy(legacy);
   } catch {}
@@ -49,6 +50,19 @@ function load() {
 // visitante não fica logado: ao reabrir o app, volta para a tela de entrada
 function dropGuest(saved) {
   if (saved.user && (saved.user.guest || (!saved.user.handle && saved.user.name === "Visitante"))) saved.user = null;
+  return saved;
+}
+
+// receitas que saíram do app somem dos favoritos, avaliações, fotos e histórico
+function cleanRecipes(saved) {
+  const ids = new Set(RECIPES.map(r => r.id));
+  const keep = id => ids.has(Number(id));
+  saved.favorites = (saved.favorites || []).filter(keep);
+  saved.cookLog = (saved.cookLog || []).filter(entry => keep(String(entry).split("|")[0]));
+  saved.reviews = Object.fromEntries(Object.entries(saved.reviews || {}).filter(([id]) => keep(id)));
+  saved.photos = Object.fromEntries(Object.entries(saved.photos || {}).filter(([id]) => keep(id)));
+  if (saved.usage?.ids) saved.usage.ids = saved.usage.ids.filter(keep);
+  if (saved.usageWeek?.ids) saved.usageWeek.ids = saved.usageWeek.ids.filter(keep);
   return saved;
 }
 
