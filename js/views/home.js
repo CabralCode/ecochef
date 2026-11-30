@@ -1,6 +1,7 @@
 import { RECIPES } from "../data/recipes.js";
 import { COLLECTIONS, findCollection } from "../data/categories.js";
-import { state, ui, recipesOpenedToday, dailyLimit } from "../core/store.js";
+import { state, ui, recipesOpened, planLimit } from "../core/store.js";
+import { PLANS, periodName } from "../data/plans.js";
 import { $, escapeHtml, plural } from "../core/utils.js";
 import { renderCarousel } from "../ui/carousel.js";
 import { recipeCard } from "../ui/recipeCard.js";
@@ -13,8 +14,9 @@ function greeting() {
 }
 
 function intro(favorites) {
-  const opened = recipesOpenedToday();
-  const limit = dailyLimit();
+  const opened = recipesOpened();
+  const limit = planLimit();
+  const weekly = PLANS[state.plan].period === "week";
   const unlimited = limit === Infinity;
   const firstName = escapeHtml(state.user.name.split(" ")[0]);
   return `<div class="page-intro">
@@ -24,7 +26,7 @@ function intro(favorites) {
       <p class="page-lead">${favorites ? "Seu caderno de receitas. Tudo o que você salvar fica aqui." : "O que está esperando na sua cozinha pode virar o prato de hoje."}</p>
     </div>
     <div class="usage">
-      <b>Receitas abertas hoje: ${opened} de ${unlimited ? "∞" : limit}</b>
+      <b>Receitas abertas ${weekly ? "nesta semana" : "hoje"}: ${opened} de ${unlimited ? "∞" : limit}</b>
       <div class="progress"><i style="width:${unlimited ? 100 : Math.min(100, (opened / limit) * 100)}%"></i></div>
     </div>
   </div>`;

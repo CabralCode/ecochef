@@ -340,7 +340,7 @@ export const RECIPES = [
     "minutes": 35,
     "difficulty": "Fácil",
     "fit": true,
-    "plan": 1,
+    "plan": 2,
     "servings": 4,
     "wasteGrams": 380,
     "nutrition": {
@@ -397,7 +397,7 @@ export const RECIPES = [
     "minutes": 70,
     "difficulty": "Médio",
     "fit": false,
-    "plan": 2,
+    "plan": 3,
     "servings": 10,
     "wasteGrams": 240,
     "nutrition": {
@@ -538,7 +538,7 @@ export const RECIPES = [
     "minutes": 35,
     "difficulty": "Médio",
     "fit": true,
-    "plan": 1,
+    "plan": 2,
     "servings": 4,
     "wasteGrams": 240,
     "nutrition": {
@@ -1293,7 +1293,7 @@ export const RECIPES = [
     "minutes": 60,
     "difficulty": "Médio",
     "fit": false,
-    "plan": 1,
+    "plan": 2,
     "servings": 8,
     "wasteGrams": 200,
     "nutrition": {
@@ -1502,7 +1502,7 @@ export const RECIPES = [
     "minutes": 40,
     "difficulty": "Fácil",
     "fit": true,
-    "plan": 1,
+    "plan": 2,
     "servings": 12,
     "wasteGrams": 160,
     "nutrition": {
@@ -2418,7 +2418,7 @@ export const RECIPES = [
     "minutes": 10,
     "difficulty": "Fácil",
     "fit": true,
-    "plan": 2,
+    "plan": 3,
     "servings": 4,
     "wasteGrams": 300,
     "nutrition": {
@@ -2620,7 +2620,7 @@ export const RECIPES = [
     "minutes": 30,
     "difficulty": "Fácil",
     "fit": true,
-    "plan": 1,
+    "plan": 2,
     "servings": 4,
     "wasteGrams": 300,
     "nutrition": {
@@ -2740,7 +2740,7 @@ export const RECIPES = [
     "minutes": 60,
     "difficulty": "Médio",
     "fit": false,
-    "plan": 1,
+    "plan": 2,
     "servings": 10,
     "wasteGrams": 300,
     "nutrition": {
@@ -2927,7 +2927,7 @@ export const RECIPES = [
     "minutes": 90,
     "difficulty": "Médio",
     "fit": true,
-    "plan": 2,
+    "plan": 3,
     "servings": 8,
     "wasteGrams": 600,
     "nutrition": {
@@ -2979,7 +2979,7 @@ export const RECIPES = [
     "minutes": 60,
     "difficulty": "Médio",
     "fit": false,
-    "plan": 2,
+    "plan": 3,
     "servings": 8,
     "wasteGrams": 500,
     "nutrition": {

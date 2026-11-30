@@ -15,7 +15,7 @@ export const TROPHIES = [
   { name: "Horta cheia", goal: "Chegue a 100 pontos", done: () => state.points >= 100 },
 ];
 
-const trophyIcon = won => `<svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><path d="M14 8h20v12a10 10 0 0 1-20 0z" fill="${won ? "url(#plan-1)" : "#C9C4B4"}"/><path d="M14 12H6q0 10 10 11M34 12h8q0 10-10 11" fill="none" stroke="${won ? "#D4A017" : "#C9C4B4"}" stroke-width="3"/><rect x="21" y="29" width="6" height="9" fill="${won ? "#B8860B" : "#B5AF9C"}"/><rect x="14" y="38" width="20" height="5" rx="2" fill="${won ? "#D4A017" : "#B5AF9C"}"/></svg>`;
+const trophyIcon = won => `<svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><path d="M14 8h20v12a10 10 0 0 1-20 0z" fill="${won ? "url(#plan-2)" : "#C9C4B4"}"/><path d="M14 12H6q0 10 10 11M34 12h8q0 10-10 11" fill="none" stroke="${won ? "#D4A017" : "#C9C4B4"}" stroke-width="3"/><rect x="21" y="29" width="6" height="9" fill="${won ? "#B8860B" : "#B5AF9C"}"/><rect x="14" y="38" width="20" height="5" rx="2" fill="${won ? "#D4A017" : "#B5AF9C"}"/></svg>`;
 
 export const isUnlocked = (partKey, index) => (wardrobePart(partKey).items[index]?.lock || 0) <= levelIndex(state.points);
 

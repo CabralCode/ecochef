@@ -5,7 +5,7 @@ import { averageRating } from "../core/ratings.js";
 import { recipeMedia } from "./media.js";
 
 export const planBadge = recipe =>
-  recipe.plan ? `<span class="badge badge--${recipe.plan === 1 ? "gold" : "diamond"}">${planName(recipe.plan)}</span>` : "";
+  recipe.plan ? `<span class="badge badge--${planName(recipe.plan).toLowerCase()}">${planName(recipe.plan)}</span>` : "";
 
 export function recipeCard(recipe) {
   const locked = recipe.plan > state.plan;

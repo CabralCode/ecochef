@@ -16,9 +16,10 @@
 
 .plan-tag { display: inline-block; padding: 3px 12px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; }
 .plan-tag--large { font-size: 24px; padding: 2px 16px; border-radius: 12px; }
-.plan-tag--0 { background: linear-gradient(135deg, #F2F4F7, #9AA3AD 55%, #E3E6EA); color: #1F2A1D; }
-.plan-tag--1 { background: linear-gradient(135deg, #FFE08A, #D4A017 55%, #F6C945); color: #2A1D00; }
-.plan-tag--2 { background: linear-gradient(135deg, #E0F7FF, #4FC3F7 50%, #B3E5FC); color: #062A3D; }
+.plan-tag--0 { background: linear-gradient(135deg, #F3C9A0, #C98A55 55%, #E8B488); color: #2E1806; }
+.plan-tag--1 { background: linear-gradient(135deg, #F2F4F7, #9AA3AD 55%, #E3E6EA); color: #1F2A1D; }
+.plan-tag--2 { background: linear-gradient(135deg, #FFE08A, #D4A017 55%, #F6C945); color: #2A1D00; }
+.plan-tag--3 { background: linear-gradient(135deg, #E0F7FF, #4FC3F7 50%, #B3E5FC); color: #062A3D; }
 
 /* barras */
 .progress { display: block; height: 10px; margin-top: 6px; border-radius: var(--radius-pill); background: var(--surface-soft); overflow: hidden; }

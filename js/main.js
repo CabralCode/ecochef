@@ -2,9 +2,9 @@ import { POINTS } from "./config.js";
 import { RECIPES } from "./data/recipes.js";
 import { WARDROBE, wardrobePart } from "./data/avatar.js";
 import { LEVELS } from "./data/levels.js";
-import { PLANS, planName } from "./data/plans.js";
-import { state, ui, save, addPoints, recipesOpenedToday, dailyLimit, cookedToday } from "./core/store.js";
-import { $, toast, todayKey, scrollToElement } from "./core/utils.js";
+import { PLANS, planName, periodName, AFFILIATE_CODES } from "./data/plans.js";
+import { state, ui, save, addPoints, recipesOpened, alreadyOpened, markOpened, planLimit, cookedToday } from "./core/store.js";
+import { $, toast, todayKey, scrollToElement, plural } from "./core/utils.js";
 import { watchMissingImages } from "./ui/media.js";
 import { initCarousel, goToBanner, stepBanner } from "./ui/carousel.js";
 import { showMessage, closeDialog } from "./ui/dialog.js";
@@ -49,18 +49,27 @@ function go(view, { top = true } = {}) {
   if (top) scrollTo(0, 0);
 }
 
+function applyAffiliate() {
+  const code = ($("#affiliate-input")?.value || "").trim().toUpperCase();
+  if (!AFFILIATE_CODES[code]) return toast("Código não encontrado. Confira com quem te indicou.");
+  state.affiliate = code;
+  save(); render();
+  toast(`Código de ${AFFILIATE_CODES[code]} aplicado!`);
+}
+
 function openRecipe(id) {
   const recipe = findRecipe(id);
   if (recipe.plan > state.plan) {
     return showMessage(`Exclusiva do plano ${planName(recipe.plan)}`,
       `Esta receita faz parte do plano ${planName(recipe.plan)} e hoje você está no ${planName(state.plan)}. Conheça os planos e libere receitas como esta.`, { upgrade: true });
   }
-  if (!state.usage.ids.includes(recipe.id)) {
-    if (recipesOpenedToday() >= dailyLimit()) {
-      return showMessage("Você já abriu as receitas de hoje",
-        `O plano ${planName(state.plan)} libera ${dailyLimit()} receitas por dia. Amanhã tem mais, ou você pode conhecer um plano com mais receitas.`, { upgrade: true });
+  if (!alreadyOpened(recipe.id)) {
+    if (recipesOpened() >= planLimit()) {
+      const period = periodName(PLANS[state.plan].period);
+      return showMessage(period === "dia" ? "Você já abriu as receitas de hoje" : "Você já abriu a receita desta semana",
+        `O plano ${planName(state.plan)} libera ${plural(planLimit(), "receita", "receitas")} por ${period}. Logo tem mais, ou você pode conhecer um plano com mais receitas.`, { upgrade: true });
     }
-    state.usage.ids.push(recipe.id);
+    markOpened(recipe.id);
     save();
   }
   resetVideo();
@@ -157,6 +166,7 @@ const ACTIONS = {
   },
 
   "choose-plan": v => { state.plan = Number(v); save(); render(); toast(`Plano ${PLANS[state.plan].name} ativado. Bom proveito!`); },
+  "affiliate-remove": () => { state.affiliate = ""; save(); render(); },
   "dialog-plans": () => go("plans"),
   "dialog-close": () => closeDialog(),
   "install-dismiss": () => dismissInstallHint(),
@@ -216,6 +226,7 @@ function bindEvents() {
   document.addEventListener("submit", e => {
     e.preventDefault();
     if (e.target.id === "search-form") scrollToElement($("#results-head"));
+    if (e.target.id === "affiliate-form") applyAffiliate();
     if (e.target.id === "auth-form" && submitAuth(e.target)) { ui.view = "home"; render(); scrollTo(0, 0); showInstallHint(); }
   });
 

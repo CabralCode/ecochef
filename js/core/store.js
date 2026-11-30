@@ -16,6 +16,9 @@ const initialState = () => ({
   cookLog: [],
   week: { key: "", points: 0 },
   usage: { day: "", ids: [] },
+  usageWeek: { key: "", ids: [] },
+  affiliate: "",
+  plansVersion: 2,
 });
 
 export const state = load();
@@ -36,11 +39,18 @@ export const ui = {
 function load() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return { ...initialState(), ...JSON.parse(saved) };
+    if (saved) return migratePlans({ ...initialState(), plansVersion: 1, ...JSON.parse(saved) });
     const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY) || "null");
     if (legacy) return migrateLegacy(legacy);
   } catch {}
   return initialState();
+}
+
+// o Bronze entrou antes do Silver: os planos antigos andam uma posição
+function migratePlans(saved) {
+  if (saved.plansVersion < 2) saved.plan = (saved.plan || 0) + 1;
+  saved.plansVersion = 2;
+  return saved;
 }
 
 // converte o formato antigo (ecochef.v1)
@@ -50,7 +60,7 @@ function migrateLegacy(old) {
     ...initialState(),
     accounts: Object.fromEntries(Object.entries(old.ac || {}).map(([email, acc]) => [email, { name: acc.n, handle: acc.h }])),
     user: old.u ? { name: old.u.n, handle: old.u.h } : null,
-    plan: old.pl || 0,
+    plan: (old.pl || 0) + 1,
     avatar: { ...DEFAULT_AVATAR, base: a.b ?? DEFAULT_AVATAR.base, face: a.f || 0, accessory: a.a ?? 1, mustache: a.m || 0, makeup: a.k || 0, background: a.g || 0 },
     photos: old.ph || {},
     reviews: Object.fromEntries(Object.entries(old.rv || {}).map(([id, r]) => [id, { stars: r.st, text: r.tx }])),
@@ -85,12 +95,19 @@ export function addPoints(amount) {
   state.points += amount;
 }
 
-export function recipesOpenedToday() {
+function usageNow() {
+  if (PLANS[state.plan].period === "week") {
+    if (state.usageWeek.key !== weekKey()) state.usageWeek = { key: weekKey(), ids: [] };
+    return state.usageWeek;
+  }
   if (state.usage.day !== todayKey()) state.usage = { day: todayKey(), ids: [] };
-  return state.usage.ids.length;
+  return state.usage;
 }
 
-export const dailyLimit = () => PLANS[state.plan].daily;
+export const recipesOpened = () => usageNow().ids.length;
+export const alreadyOpened = recipeId => usageNow().ids.includes(recipeId);
+export const markOpened = recipeId => usageNow().ids.push(recipeId);
+export const planLimit = () => PLANS[state.plan].limit;
 export const cookedToday = recipeId => state.cookLog.includes(`${recipeId}|${todayKey()}`);
 export const cookCount = () => state.cookLog.length;
 export const isFavorite = recipeId => state.favorites.includes(recipeId);

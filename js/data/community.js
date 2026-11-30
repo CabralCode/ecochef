@@ -1,9 +1,9 @@
 // dados de exemplo até ter banco
 export const SAMPLE_PEOPLE = [
-  { name: "Dona Maria", handle: "donamaria", plan: 2, weekPoints: 140, avatar: { base: 1, face: 0, accessory: 1, background: 1 } },
-  { name: "Chef Zé", handle: "chefze", plan: 1, weekPoints: 95, avatar: { base: 2, face: 1, accessory: 2, background: 2 } },
-  { name: "Ana Horta", handle: "anahorta", plan: 0, weekPoints: 70, avatar: { base: 5, face: 2, accessory: 3, background: 0 } },
-  { name: "Bia Fitness", handle: "biafitness", plan: 1, weekPoints: 45, avatar: { base: 3, face: 0, accessory: 0, background: 4 } },
+  { name: "Dona Maria", handle: "donamaria", plan: 3, weekPoints: 140, avatar: { base: 1, face: 0, accessory: 1, background: 1 } },
+  { name: "Chef Zé", handle: "chefze", plan: 2, weekPoints: 95, avatar: { base: 2, face: 1, accessory: 2, background: 2 } },
+  { name: "Ana Horta", handle: "anahorta", plan: 1, weekPoints: 70, avatar: { base: 5, face: 2, accessory: 3, background: 0 } },
+  { name: "Bia Fitness", handle: "biafitness", plan: 2, weekPoints: 45, avatar: { base: 3, face: 0, accessory: 0, background: 4 } },
   { name: "Seu Jorge", handle: "seujorge", plan: 0, weekPoints: 20, avatar: { base: 4, face: 1, accessory: 0, background: 0 } },
 ];
 
