@@ -5,7 +5,20 @@ const SNOOZE_DAYS = 14;
 
 export function registerServiceWorker() {
   if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  // quando sai uma versão nova, recarrega uma vez para já mostrar a atualização
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+    .then(reg => {
+      reg.update();
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update(); });
+    })
+    .catch(() => {});
 }
 
 const isIOS = () =>

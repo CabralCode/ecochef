@@ -1,5 +1,5 @@
 // subir a versão a cada deploy
-const VERSION = "ecochef-v24";
+const VERSION = "ecochef-v25";
 const APP_CACHE = `${VERSION}-app`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -55,7 +55,7 @@ const APP_FILES = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(APP_CACHE).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(APP_CACHE).then(cache => cache.addAll(APP_FILES.map(file => new Request(file, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
@@ -83,8 +83,16 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // código do app: busca a versão nova na internet e só usa o cache se estiver offline
   if (url.origin === self.location.origin) {
-    event.respondWith(caches.match(request).then(hit => hit || fetch(request)));
+    event.respondWith(
+      fetch(request, { cache: "no-cache" })
+        .then(response => {
+          if (response.ok) caches.open(APP_CACHE).then(cache => cache.put(request, response.clone()));
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
   }
 });
 
