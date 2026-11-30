@@ -1,6 +1,7 @@
 import { ANSWERS, PROFILES, SUBSCRIBE, IMPROVE, LIKED } from "../data/survey.js";
 import { PLANS, AFFILIATE } from "../data/plans.js";
 import { APP_VERSION } from "../config.js";
+import { state, save } from "../core/store.js";
 
 const PASSWORD = "ecochef";
 const W = 1600;
@@ -140,8 +141,7 @@ const SLIDES = [
     theme: "navy",
     notes: "Boa tarde! Nós somos o Vitor, a Lara e a Fabiula, e vamos apresentar o EcoChef, um app de receitas que aproveitam cascas, talos, sementes e sobras. Vocês já jogaram fora uma casca de banana hoje? Então vamos mostrar o que ela poderia ter virado.",
     html: () => `${art(shape.quarter(0, 0, 300, C.leaf) + shape.dots(70, 70, 2, 2, 60, 12, C.white) + shape.half(1600, 450, 380, C.coral, "left") +
-      shape.circle(1180, 120, 46, C.orange) + shape.quarter(0, 900, 260, C.coral, "bl") + shape.leaf(300, 840, 140, 70, C.orange) + shape.leaf(460, 840, 140, 70, C.leaf) +
-      shape.star(1500, 820, 46, C.white) + shape.star(760, 90, 26, C.orange))}
+      shape.circle(1180, 120, 46, C.orange) + shape.quarter(0, 900, 260, C.coral, "bl") + shape.leaf(300, 840, 140, 70, C.orange) + shape.leaf(460, 840, 140, 70, C.leaf))}
       ${plate("bolo-de-casca-de-banana", 470, "dk-cover__plate")}
       <div class="dk-cover">
         <div class="dk-logo-card"><img src="${LOGO}" alt="EcoChef"></div>
@@ -154,7 +154,7 @@ const SLIDES = [
     who: "Lara",
     theme: "coral",
     notes: "Segundo a ONU, cada brasileiro joga fora cerca de 94 kg de comida por ano em casa. Muito disso são cascas, talos e sobras que poderiam virar refeição. Uma pesquisa da Embrapa calculou que uma família de três pessoas pode perder mais de mil reais por ano assim. E na nossa pesquisa, mais da metade das pessoas disse que joga comida fora pelo menos algumas vezes por semana.",
-    html: () => `${art(shape.half(1600, 0, 420, C.wine, "down") + shape.circle(1420, 760, 120, C.orange) + shape.dots(1000, 60, 4, 1, 44, 9, C.white) + shape.star(1260, 520, 40, C.navy))}
+    html: () => `${art(shape.half(1600, 0, 420, C.wine, "down") + shape.circle(1420, 760, 120, C.orange) + shape.dots(1000, 60, 4, 1, 44, 9, C.white))}
       <div class="dk-pad">
         <span class="dk-eyebrow">O problema</span>
         <h2>Você joga comida fora<br>sem nem perceber</h2>
@@ -172,7 +172,7 @@ const SLIDES = [
     who: "Vitor",
     theme: "cream",
     notes: "O EcoChef reúne 57 receitas organizadas pelo tipo de sobra que a pessoa tem em casa. Cada receita tem o valor nutricional. Para a pessoa voltar sempre, criamos um jogo: cada receita feita vale pontos, com níveis, troféus, ranking e avatar. E o app funciona no celular sem loja: é só abrir o link e instalar.",
-    html: () => `${art(shape.circle(1180, 450, 330, C.leaf) + shape.quarter(1600, 900, 300, C.orange, "br") + shape.dots(1420, 80, 3, 3, 46, 9, C.navy) + shape.star(860, 780, 34, C.coral))}
+    html: () => `${art(shape.circle(1180, 450, 330, C.leaf) + shape.quarter(1600, 900, 300, C.orange, "br") + shape.dots(1420, 80, 3, 3, 46, 9, C.navy))}
       <div class="dk-pad dk-split">
         <div>
           <span class="dk-eyebrow">A solução</span>
@@ -190,7 +190,7 @@ const SLIDES = [
   {
     who: "Vitor",
     theme: "navy",
-    notes: "Agora vamos ver o app funcionando. Clique em Abrir o app, entre como visitante ou com uma conta, abra a categoria Cascas e o bolo de casca de banana, mostre o valor nutricional, registre o preparo e mostre os pontos, o ranking e a tela de planos com o código de afiliado CHEFZE. Depois volte para a apresentação pelo botão i da tela de entrada.",
+    notes: "Agora vamos ver o app funcionando. Clique em Abrir o app, entre como visitante ou com uma conta, abra a categoria Cascas e o bolo de casca de banana, mostre o valor nutricional, registre o preparo e mostre os pontos, o ranking e a tela de planos com o código de afiliado CHEFZE. Para voltar, toque em “Voltar para a apresentação”, embaixo da tela: ela volta neste slide.",
     html: () => `${art(shape.half(0, 900, 360, C.leaf, "up") + shape.circle(1500, 120, 160, C.coral) + shape.leaf(1200, 820, 180, 90, C.orange) + shape.dots(110, 820, 3, 1, 50, 10, C.white))}
       <div class="dk-pad dk-demo">
         <span class="dk-eyebrow">Demonstração ao vivo</span>
@@ -209,7 +209,7 @@ const SLIDES = [
     who: "Fabiula",
     theme: "green",
     notes: "Nossa missão é ensinar as pessoas a aproveitar o alimento inteiro. Queremos ser o app de referência no Brasil contra o desperdício. E nossos valores são: nada se perde, tudo simples de fazer, bom para o bolso e para a saúde, respeito ao planeta e cozinhar junto.",
-    html: () => `${art(shape.quarter(1600, 0, 280, C.orange, "tr") + shape.half(0, 900, 240, C.navy, "up") + shape.star(1480, 800, 50, C.cream) + shape.dots(40, 60, 2, 3, 46, 9, C.cream))}
+    html: () => `${art(shape.quarter(1600, 0, 280, C.orange, "tr") + shape.half(0, 900, 240, C.navy, "up") + shape.dots(40, 60, 2, 3, 46, 9, C.cream))}
       <div class="dk-pad">
         <span class="dk-eyebrow">Quem somos</span>
         <h2>No que a gente acredita</h2>
@@ -242,7 +242,7 @@ const SLIDES = [
     html: () => {
       const count = (key, names) => names.map((name, i) => [name, ANSWERS.filter(a => a[key] === i).length]).sort((a, b) => b[1] - a[1]).filter(([name]) => name !== "Nada, está ótimo").slice(0, 4);
       const list = (rows, cls) => rows.map(([name, n]) => `<div class="dk-rank ${cls}"><span>${name}</span><i style="width:${n * 11}%"></i><b>${n}</b></div>`).join("");
-      return `${art(shape.half(800, 900, 220, C.coral, "up") + shape.circle(1540, 80, 90, C.orange) + shape.star(90, 820, 40, C.leaf))}
+      return `${art(shape.half(800, 900, 220, C.coral, "up") + shape.circle(1540, 80, 90, C.orange))}
       <div class="dk-pad">
         <span class="dk-eyebrow">O que aprendemos</span>
         <h2>Eles amaram. E pediram mais.</h2>
@@ -274,7 +274,7 @@ const SLIDES = [
     who: "Fabiula",
     theme: "navy",
     notes: `Arraste a barra para mostrar. Em média cada assinante paga ${money(TICKET)} e, tirando taxa e impostos, sobram ${money(MARGIN)}. Os custos fixos são de R$ 640 por mês, então precisamos de ${BREAK_EVEN} assinantes para empatar. Com 100, sobram cerca de R$ 660 de lucro por mês. Com 200, mais de R$ 1.900.`,
-    html: () => `${art(shape.half(1600, 900, 300, C.leaf, "up") + shape.circle(80, 80, 60, C.orange) + shape.star(1520, 90, 36, C.coral))}
+    html: () => `${art(shape.half(1600, 900, 300, C.leaf, "up") + shape.circle(80, 80, 60, C.orange))}
       <div class="dk-pad dk-sim-wrap">
         <div>
           <span class="dk-eyebrow">Como o negócio se paga</span>
@@ -305,28 +305,11 @@ const SLIDES = [
       </div>`,
   },
   {
-    who: "Vitor",
-    theme: "cream",
-    notes: "Os próximos passos são: criar a versão 2, com banco de dados, login com Google e pagamento; fazer um piloto de três meses com usuários reais; adicionar o que a pesquisa pediu; e fechar parcerias com nutricionistas, feiras e mercados.",
-    html: () => `${art(shape.half(1600, 0, 260, C.coral, "down") + shape.quarter(0, 900, 200, C.leaf, "bl") + shape.star(1480, 800, 40, C.orange))}
-      <div class="dk-pad">
-        <span class="dk-eyebrow">Próximos passos</span>
-        <h2>O que vem por aí em 2027</h2>
-        <div class="dk-timeline">
-          ${[["Jan", "Conversas com o público e teste do protótipo", C.coral], ["Fev–Mar", "Versão 2: banco de dados, login com Google e pagamento", C.orange],
-             ["Abr", "Piloto de 3 meses com usuários reais", C.leaf], ["Mai", "Correções, mais receitas, filtro por ingrediente e vídeos", C.green],
-             ["Jun", "Lançamento e parcerias com nutricionistas e mercados", C.navy]].map(([when, what, color], i) =>
-            `<div class="dk-milestone" style="--c:${color}; --i:${i}"><span class="dk-milestone__dot"></span><b>${when}<small>2027</small></b><p>${what}</p></div>`).join("")}
-        </div>
-        <div class="dk-plates-row">${["sementes-de-abobora-torradas", "tutu-de-feijao", "pudim-de-pao-amanhecido", "escondidinho-de-carne-de-panela", "doce-de-casca-de-maracuja"].map(s => plate(s, 150)).join("")}<p>57 receitas hoje.<br><b>Muitas mais em 2027.</b></p></div>
-      </div>`,
-  },
-  {
     who: "Todos",
     theme: "navy",
     notes: "Agradecer. Perguntas sobre o app vão para o Vitor, sobre a pesquisa e o mercado para a Lara, e sobre preço, custos e lucro para a Fabiula.",
     html: () => `${art(shape.quarter(0, 0, 340, C.coral) + shape.half(1600, 900, 420, C.leaf, "up") + shape.circle(1420, 150, 70, C.orange) +
-      shape.leaf(160, 800, 150, 70, C.orange) + shape.leaf(330, 800, 150, 70, C.leaf) + shape.star(1200, 760, 36, C.white) + shape.dots(1460, 360, 2, 3, 44, 9, C.white))}
+      shape.leaf(160, 800, 150, 70, C.orange) + shape.leaf(330, 800, 150, 70, C.leaf) + shape.dots(1460, 360, 2, 3, 44, 9, C.white))}
       <div class="dk-end">
         <img class="dk-end__mark" src="${MARK}" alt="">
         <h1>Nada se perde,<br>tudo vira receita.</h1>
@@ -419,8 +402,13 @@ function onClick(e) {
     root.querySelector("#dk-survey").innerHTML = surveyResults();
   }
   if (act === "open-app") {
+    sessionStorage.setItem(RETURN_KEY, String(current));
+    // na demonstração o visitante entra no Diamond, para não esbarrar no limite do Bronze
+    state.plan = 3;
+    save();
     close();
     document.querySelector('[data-action="guest"]')?.click();
+    showReturnButton();
   }
 }
 
@@ -443,8 +431,10 @@ function onTouchEnd(e) {
   touchX = null;
 }
 
-function open() {
+function open(start = current) {
   if (root) return;
+  current = start;
+  hideReturnButton();
   root = document.createElement("div");
   root.className = "dk";
   root.innerHTML = `<div class="dk-stage"></div>
@@ -476,11 +466,30 @@ function open() {
   root.requestFullscreen?.().catch(() => {});
 }
 
+// quem abre o app pela apresentação ganha um botão para voltar ao mesmo slide
+const RETURN_KEY = "ecochef.deck-slide";
+
+export function showReturnButton() {
+  if (sessionStorage.getItem(RETURN_KEY) === null || document.querySelector(".dk-return")) return;
+  const btn = document.createElement("button");
+  btn.className = "dk-return";
+  btn.textContent = "← Voltar para a apresentação";
+  btn.addEventListener("click", () => {
+    const slide = Number(sessionStorage.getItem(RETURN_KEY)) || 0;
+    sessionStorage.removeItem(RETURN_KEY);
+    open(slide);
+  });
+  document.body.append(btn);
+}
+
+function hideReturnButton() {
+  document.querySelector(".dk-return")?.remove();
+}
+
 // link direto: .../#apresentacao abre sem senha
 export function openFromLink() {
   if (location.hash !== "#apresentacao") return;
-  current = 0;
-  open();
+  open(0);
 }
 
 // pede a senha antes de abrir
@@ -503,7 +512,7 @@ export function askPresentation() {
   });
   box.querySelector("form").addEventListener("submit", e => {
     e.preventDefault();
-    if (input.value.trim().toLowerCase() === PASSWORD) { box.remove(); current = 0; open(); }
+    if (input.value.trim().toLowerCase() === PASSWORD) { box.remove(); open(0); }
     else {
       box.querySelector(".dk-lock__error").textContent = "Senha incorreta.";
       input.select();

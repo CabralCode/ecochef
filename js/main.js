@@ -18,7 +18,7 @@ import { renderProfile, isUnlocked } from "./views/profile.js";
 import { renderRanking } from "./views/ranking.js";
 import { renderPlans } from "./views/plans.js";
 import { submitSurvey } from "./views/survey.js";
-import { askPresentation, openFromLink } from "./presentation/deck.js";
+import { askPresentation, openFromLink, showReturnButton } from "./presentation/deck.js";
 
 const VIEWS = {
   home: () => renderHome(false),
@@ -274,6 +274,7 @@ render();
 registerServiceWorker();
 if (state.user) showInstallHint();
 if (location.hash === "#pesquisa") { ui.authMode = "survey"; render(); }
+showReturnButton();
 openFromLink();
 addEventListener("hashchange", () => {
   if (location.hash === "#pesquisa") { ui.authMode = "survey"; render(); }
